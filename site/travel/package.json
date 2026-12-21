@@ -9,18 +9,18 @@
     "node": ">=22.14.0"
   },
   "scripts": {
-    "dev": "node scripts/build-content.ts && astro dev",
-    "build": "node scripts/build-content.ts && astro build && pagefind --site dist --output-subdir pagefind",
+    "dev": "node ../../scripts/oriz-md.mjs mdx && node scripts/build-content.ts && astro dev",
+    "build": "node ../../scripts/oriz-md.mjs mdx && node scripts/build-content.ts && astro build && pagefind --site dist --output-subdir pagefind",
     "preview": "astro preview",
-    "typecheck": "astro check",
+    "typecheck": "node ../../scripts/oriz-md.mjs mdx && astro check",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "test": "vitest run",
+    "test": "node ../../scripts/oriz-md.mjs mdx && vitest run",
     "check:budget": "node scripts/check-budget.ts",
     "check:files": "node scripts/check-files.ts",
     "check": "npm run typecheck && npm run lint && npm run test",
     "deploy": "wrangler deploy",
-    "content": "node scripts/build-content.ts"
+    "content": "node ../../scripts/oriz-md.mjs mdx && node scripts/build-content.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",

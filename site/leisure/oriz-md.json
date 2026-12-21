@@ -1,0 +1,11 @@
+{
+  "topic": "leisure",
+  "name": "Leisure",
+  "summary": "Movies and TV, music, games, photography and collecting.",
+  "linkForm": "/blog/{slug}/",
+  "alerts": {
+    "NOTE": "note",
+    "TIP": "tip",
+    "WARNING": "warning"
+  }
+}

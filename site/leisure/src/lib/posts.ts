@@ -71,7 +71,7 @@ function walkMdx(dir: string): string[] {
     const full = join(dir, entry.name);
     if (entry.isDirectory()) {
       files.push(...walkMdx(full));
-    } else if (entry.name.endsWith('.mdx') || entry.name.endsWith('.md')) {
+    } else if (entry.name.endsWith('.mdx')) {
       files.push(full);
     }
   }

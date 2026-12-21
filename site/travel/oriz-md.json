@@ -1,0 +1,11 @@
+{
+  "topic": "travel",
+  "name": "Travel and vehicles",
+  "summary": "Cars, driving, India travel, international trips and travel rewards.",
+  "linkForm": "/blog/{slug}/",
+  "alerts": {
+    "NOTE": "info",
+    "TIP": "tip",
+    "WARNING": "warning"
+  }
+}
