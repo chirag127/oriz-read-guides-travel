@@ -60,7 +60,7 @@ const sideToc = toc.filter((item) => item.depth === 2).map((item) => ({ id: item
 ---
 
 <BaseLayout title={`${fm.title} | ${SITE.name}`} description={fm.description} jsonLd={jsonLd} crumbs={crumbs} toc={sideToc} category={fm.category} summary={fm.tldr} checklist={checklist} sources={fm.sources} related={related}>
-  <div class="px-4 py-6 sm:px-6 lg:px-0">
+  <div class="py-2">
     <article data-pagefind-body>
       <header class="grid gap-3">
         <p class="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
@@ -83,7 +83,7 @@ const sideToc = toc.filter((item) => item.depth === 2).map((item) => ({ id: item
         </details>
       )}
 
-      <div class="post-body mt-8" set:html={html} />
+      <div class="post-body oriz-reading mt-8" set:html={html} />
     </article>
 
     <div data-pagefind-ignore="all" class="mt-10 grid gap-8">

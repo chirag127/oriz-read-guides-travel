@@ -17,11 +17,11 @@ export function ToolLink({ app, tool, label }: ToolLinkProps) {
       asChild
       variant="outline"
       size="lg"
-      className="tool-link h-auto w-full justify-start gap-3 px-4 py-3"
+      className="tool-link h-auto min-w-0 w-full justify-start gap-3 px-4 py-3 text-left whitespace-normal"
     >
       <a href={orizUrl(`/${app}/${tool}/`)}>
         <Calculator className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-        <span className="flex-1">{label}</span>
+        <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{label}</span>
         <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
       </a>
     </Button>

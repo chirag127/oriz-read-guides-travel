@@ -1,5 +1,5 @@
 ---
-import { badgeVariants } from '@chirag127/oriz-shell/ui/badge';
+import { buttonVariants } from '@chirag127/oriz-shell/ui/button';
 import { Card, CardContent } from '@chirag127/oriz-shell/ui/card';
 import { cn } from '@chirag127/oriz-shell';
 import { inCategory, inSubcategory, PAGE_SIZE, pageSlice } from '~/lib/listing.ts';
@@ -84,7 +84,7 @@ const toc = showIntro
   toc={toc}
   category={categorySlug}
 >
-  <div class="px-4 py-6 sm:px-6 lg:px-0">
+  <div class="py-2">
     {showIntro ? (
       <div class="space-y-2">
         <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{SITE.name}</h1>
@@ -104,7 +104,7 @@ const toc = showIntro
           {CATEGORIES.map((category) => (
             <li>
               <a href={withBase(`/${category.slug}/`)} class="block h-full rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-                <Card size="sm" className="h-full transition-colors hover:bg-muted">
+                <Card size="sm" className="h-full transition-colors hover:bg-muted motion-reduce:transition-none">
                   <CardContent className="gap-0">
                     <p class="text-sm text-muted-foreground">{inCategory(posts, category.slug).length} guides</p>
                     <h3 class="mt-1 text-lg font-semibold">{category.title}</h3>
@@ -132,8 +132,8 @@ const toc = showIntro
         <ul class="flex flex-wrap gap-2">
           {chips.map((chip) => (
             <li>
-              <a href={chip.href} class={cn(badgeVariants({ variant: 'outline' }), 'h-7 px-3 text-sm')}>
-                {chip.label}<span class="text-xs text-muted-foreground">{chip.count}</span>
+              <a href={chip.href} class={cn(buttonVariants({ variant: 'ghost' }), 'h-auto min-h-9 max-w-full rounded-[0.5rem] px-3 py-2 text-left text-sm whitespace-normal')}>
+                {chip.label}<span class="shrink-0 text-xs text-muted-foreground tabular-nums">{chip.count}</span>
               </a>
             </li>
           ))}

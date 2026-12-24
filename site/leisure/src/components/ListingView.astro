@@ -1,6 +1,6 @@
 ---
 import { cn } from '@chirag127/oriz-shell';
-import { badgeVariants } from '@chirag127/oriz-shell/ui/badge';
+import { buttonVariants } from '@chirag127/oriz-shell/ui/button';
 import Crumbs from '~/components/Crumbs.astro';
 import HubSidebar from '~/components/HubSidebar.astro';
 import Pagination from '~/components/Pagination.astro';
@@ -34,7 +34,7 @@ const ld = breadcrumbListJsonLd([
 const title = page > 1 ? `${name}, page ${page}` : subcategory ? `${name}: ${category.name}` : name;
 ---
 <BaseLayout title={title} description={subcategory ? subcategory.summary : category.description} jsonLd={ld}>
-  <div class="flex w-full flex-col px-4 py-6 sm:px-6 lg:flex-row lg:gap-8">
+  <div class="leisure-content flex w-full flex-col lg:flex-row lg:gap-8">
     <HubSidebar currentCategory={category.slug} />
     <article class="min-w-0 flex-1">
       <Crumbs items={crumbs} />
@@ -44,7 +44,7 @@ const title = page > 1 ? `${name}, page ${page}` : subcategory ? `${name}: ${cat
       {!subcategory && (
         <nav aria-label="Topics" class="mt-5 flex flex-wrap gap-2">
           {category.subcategories.filter((s) => (subCounts.get(s.slug) ?? 0) > 0).map((s) => (
-            <a href={withBase(subcategoryHref(category.slug, s.slug))} class={cn(badgeVariants({ variant: 'outline' }), 'h-7 px-3 text-sm')}>{s.name} <span class="text-muted-foreground">({subCounts.get(s.slug)})</span></a>
+            <a href={withBase(subcategoryHref(category.slug, s.slug))} class={cn(buttonVariants({ variant: 'ghost' }), 'h-auto min-h-11 max-w-full whitespace-normal px-3 text-sm md:min-h-9')}>{s.name} <span class="text-muted-foreground">({subCounts.get(s.slug)})</span></a>
           ))}
         </nav>
       )}

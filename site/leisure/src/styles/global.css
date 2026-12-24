@@ -1,20 +1,12 @@
 @import '@chirag127/oriz-design/globals.css';
-@source '../../node_modules/@chirag127/oriz-shell/src';
+@import '@chirag127/oriz-shell/shell.css';
 
-html { font-size: 18px; }
-body { font-family: var(--font-sans); line-height: 1.6; }
-
-:root {
-  --viz-series-1: #257de0;
-  --viz-grid: oklch(92% 0 0);
-}
-.dark {
-  --viz-series-1: #338ced;
-  --viz-grid: oklch(26% 0 0);
-}
+.leisure-content { min-width: 0; overflow-wrap: anywhere; }
+.leisure-content :where(h1, h2, h3, h4) { text-wrap: balance; }
+:where(a, button, summary, input):focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 
 /* Post body: plain reading text, about 70 characters per line. */
-.post-body { font-size: 1rem; line-height: 1.7; }
+.post-body { min-width: 0; }
 .post-body > *, .post-body p, .post-body li { max-width: 70ch; }
 .post-body > .table-wrap, .post-body > figure, .post-body > details { max-width: 100%; }
 .post-body h2 { font-size: 1.5rem; font-weight: 700; margin: 2.25rem 0 0.9rem; scroll-margin-top: 1rem; }
@@ -27,41 +19,39 @@ body { font-family: var(--font-sans); line-height: 1.6; }
 .post-body a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
 .post-body strong { font-weight: 700; }
 .post-body blockquote { border-left: 3px solid var(--border); padding-left: 1rem; color: var(--muted-foreground); margin: 0 0 1.1rem; }
-.post-body code { font-family: var(--font-mono); font-size: 0.875em; background: var(--muted); padding: 0.1em 0.35em; border-radius: 4px; }
-.post-body pre { background: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; overflow-x: auto; margin: 0 0 1.1rem; }
+.post-body code { font-family: var(--font-mono); font-size: 0.875em; background: var(--muted); padding: 0.1em 0.35em; border-radius: var(--radius-sm); }
+.post-body pre { background: var(--muted); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1rem; max-width: 100%; overflow-x: auto; overflow-wrap: normal; margin: 0 0 1.1rem; }
 .post-body pre code { background: none; padding: 0; }
 .post-body hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
-.table-wrap { width: 100%; overflow-x: auto; margin: 0 0 1.25rem; }
+.table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 0 0 1.25rem; }
 .post-body table { border-collapse: collapse; font-size: 0.9rem; min-width: 100%; }
 .post-body th, .post-body td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
 .post-body th { background: var(--muted); font-weight: 600; }
 
-.callout { border: 1px solid var(--border); border-left-width: 4px; border-radius: 8px; background: var(--card); padding: 0.9rem 1rem; margin: 0 0 1.25rem; max-width: 70ch; }
+.callout { border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: var(--radius-md); background: var(--card); padding: 0.9rem 1rem; margin: 0 0 1.25rem; max-width: 70ch; }
 .callout > :last-child { margin-bottom: 0; }
 .callout-title { font-weight: 600; margin: 0 0 0.35rem; }
-.callout-info { border-left-color: #257de0; }
-.callout-idea { border-left-color: #00b894; }
-.callout-warning { border-left-color: #f2a600; }
-.callout-error { border-left-color: #b42318; }
-.callout-success { border-left-color: #00a888; }
+.callout-error { border-left-color: var(--destructive); }
 
-.tool-link { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; border: 1px solid var(--border); border-radius: 12px; background: var(--card); padding: 0.75rem 1rem; margin: 1rem 0; max-width: 70ch; font-weight: 500; text-decoration: none !important; color: var(--card-foreground) !important; }
+.tool-link { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); padding: 0.75rem 1rem; margin: 1rem 0; max-width: 70ch; font-weight: 500; text-decoration: none !important; color: var(--card-foreground) !important; }
+.tool-link > * { min-width: 0; }
 .tool-link:hover { background: var(--muted); }
 .tool-link-kicker { display: block; font-size: 0.75rem; font-weight: 400; color: var(--muted-foreground); }
 
-.chart-fig { border: 1px solid var(--border); border-radius: 12px; background: var(--card); padding: 1rem; margin: 0 0 1.25rem; max-width: 52rem; }
+.chart-fig { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); padding: 1rem; margin: 0 0 1.25rem; max-width: 52rem; }
 .chart-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.75rem; }
 .chart-bars { display: flex; flex-direction: column; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
-.chart-bars li { display: grid; grid-template-columns: minmax(6rem, 40%) 1fr; gap: 0.5rem; align-items: center; font-size: 0.8rem; margin: 0; }
-.chart-label { color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.chart-track { display: flex; align-items: center; gap: 0.5rem; }
-.chart-bar { display: block; height: 1rem; border-radius: 3px; background: var(--viz-series-1); }
-.chart-value { font-variant-numeric: tabular-nums; }
+.chart-bars li { display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr); gap: 0.5rem; align-items: center; font-size: 0.8rem; margin: 0; }
+.chart-label { min-width: 0; color: var(--muted-foreground); overflow-wrap: anywhere; }
+.chart-track { display: flex; min-width: 0; align-items: center; gap: 0.5rem; }
+.chart-bar { display: block; min-width: 0; height: 1rem; border-radius: var(--radius-sm); background: var(--primary); }
+.chart-value { flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.chart-data { max-width: 100%; overflow-x: auto; }
 .chart-data { margin-top: 0.75rem; font-size: 0.85rem; }
 .chart-data summary { cursor: pointer; color: var(--muted-foreground); }
 .chart-source { margin: 0.5rem 0 0; font-size: 0.75rem; color: var(--muted-foreground); }
 
-.mermaid-fig { border: 1px solid var(--border); border-radius: 12px; background: var(--card); padding: 1rem; margin: 0 0 1.25rem; overflow-x: auto; }
+.mermaid-fig { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); padding: 1rem; margin: 0 0 1.25rem; overflow-x: auto; }
 .mermaid-svg { display: flex; justify-content: center; }
 .mermaid-svg svg { height: auto; max-width: 100%; }
 .mermaid-src { white-space: pre-wrap; font-size: 0.8rem; color: var(--muted-foreground); background: none !important; border: 0 !important; padding: 0 !important; margin: 0; }

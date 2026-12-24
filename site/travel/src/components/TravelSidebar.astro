@@ -1,4 +1,5 @@
 ---
+import { shellClasses } from '@chirag127/oriz-shell';
 import { Button } from '@chirag127/oriz-shell/ui/button';
 import { siteData } from '~/lib/data.ts';
 import { inSubcategory } from '~/lib/listing.ts';
@@ -19,9 +20,9 @@ const groups = CATEGORIES.map((c) => ({
     .filter((s) => s.count > 0),
 }));
 ---
-<Button type="button" id="travel-drawer-open" variant="outline" className="mb-4 w-fit lg:hidden" aria-controls="travel-side" aria-expanded="false">Topics and contents</Button>
+<Button type="button" id="travel-drawer-open" variant="ghost" className="mb-4 min-h-11 w-fit rounded-[0.5rem] lg:hidden" aria-controls="travel-side" aria-expanded="false">Topics and contents</Button>
 <div id="travel-backdrop" class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden" aria-hidden="true"></div>
-<aside id="travel-side" aria-label="Travel navigation" class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full overflow-y-auto border-r bg-background p-4 transition-transform lg:static lg:z-auto lg:mb-6 lg:w-64 lg:shrink-0 lg:translate-x-0 lg:self-start lg:rounded-xl lg:border lg:bg-card">
+<aside id="travel-side" aria-label="Travel navigation" class="invisible fixed inset-y-0 left-0 z-50 w-72 max-w-[calc(100vw-2rem)] -translate-x-full overflow-y-auto overscroll-contain border-r bg-background p-4 [overflow-wrap:anywhere] transition-transform motion-reduce:transition-none lg:visible lg:static lg:z-auto lg:mb-6 lg:w-56 lg:shrink-0 lg:translate-x-0 lg:self-start lg:p-3">
   <div class="mb-3 flex items-center justify-between lg:hidden">
     <span class="font-semibold">Menu</span>
     <Button type="button" id="travel-drawer-close" variant="outline" size="sm">Close</Button>
@@ -30,7 +31,7 @@ const groups = CATEGORIES.map((c) => ({
     <nav aria-label="On this page" class="mb-5" data-pagefind-ignore="all">
       <p class="mb-2 px-2 text-sm font-semibold text-muted-foreground">On this page</p>
       <ul class="grid gap-1">
-        {toc.map((t) => (<li><a href={`#${t.id}`} class="block rounded-md px-2 py-1.5 text-sm hover:bg-muted">{t.label}</a></li>))}
+        {toc.map((t) => (<li><a href={`#${t.id}`} class={shellClasses.sidebar.item}>{t.label}</a></li>))}
       </ul>
     </nav>
   )}
@@ -38,13 +39,13 @@ const groups = CATEGORIES.map((c) => ({
     <p class="mb-2 px-2 text-sm font-semibold text-muted-foreground"><a href={withBase('/')} class="hover:underline">All guides</a></p>
     {groups.map((g) => (
       <details class="group mb-1" open={g.slug === category}>
-        <summary class="cursor-pointer rounded-md px-2 py-1.5 text-sm font-medium hover:bg-muted">{g.title}</summary>
+        <summary class="cursor-pointer rounded-[0.5rem] px-3 py-2 text-sm font-medium hover:bg-muted">{g.title}</summary>
         <ul class="mb-2 ml-2 grid gap-0.5 border-l pl-2">
-          <li><a href={withBase(`/${g.slug}/`)} aria-current={current === withBase(`/${g.slug}/`) ? 'page' : undefined} class:list={['block rounded-md px-2 py-1 text-sm hover:bg-muted', current === withBase(`/${g.slug}/`) && 'bg-primary text-primary-foreground hover:bg-primary']}>All of {g.title.toLowerCase()}</a></li>
+          <li><a href={withBase(`/${g.slug}/`)} aria-current={current === withBase(`/${g.slug}/`) ? 'page' : undefined} class:list={[shellClasses.sidebar.item, current === withBase(`/${g.slug}/`) && shellClasses.sidebar.itemCurrent]}>All of {g.title.toLowerCase()}</a></li>
           {g.subs.map((s) => {
             const href = withBase(`/${g.slug}/${s.slug}/`);
             return (
-              <li><a href={href} aria-current={current === href ? 'page' : undefined} class:list={['block rounded-md px-2 py-1 text-sm hover:bg-muted', current === href && 'bg-primary text-primary-foreground hover:bg-primary']}>{s.title}</a></li>
+              <li><a href={href} aria-current={current === href ? 'page' : undefined} class:list={[shellClasses.sidebar.item, current === href && shellClasses.sidebar.itemCurrent]}>{s.title}</a></li>
             );
           })}
         </ul>
@@ -57,10 +58,12 @@ const groups = CATEGORIES.map((c) => ({
   (function () {
     var side = document.getElementById('travel-side'), bd = document.getElementById('travel-backdrop'), o = document.getElementById('travel-drawer-open'), c = document.getElementById('travel-drawer-close')
     if (!side || !o) return
-    function set(v) { side.classList.toggle('-translate-x-full', !v); bd.classList.toggle('hidden', !v); o.setAttribute('aria-expanded', String(v)) }
-    o.addEventListener('click', function () { set(true) })
-    c.addEventListener('click', function () { set(false) })
-    bd.addEventListener('click', function () { set(false) })
+    function set(v) { side.classList.toggle('-translate-x-full', !v); side.classList.toggle('invisible', !v); bd.classList.toggle('hidden', !v); o.setAttribute('aria-expanded', String(v)) }
+    function close() { set(false); o.focus() }
+    o.addEventListener('click', function () { set(true); c.focus() })
+    c.addEventListener('click', close)
+    bd.addEventListener('click', close)
+    side.addEventListener('keydown', function (event) { if (event.key === 'Escape' && o.getAttribute('aria-expanded') === 'true') { event.preventDefault(); close() } })
     side.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false) }) })
   })()
 </script>

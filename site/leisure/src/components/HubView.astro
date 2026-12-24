@@ -23,7 +23,7 @@ const toc = page === 1
 const title = page === 1 ? `${HUB.name}: ${HUB.title}` : `All Leisure guides, page ${page}`;
 ---
 <BaseLayout title={title} description={HUB.tagline} jsonLd={page === 1 ? webSiteJsonLd() : []}>
-  <div class="flex w-full flex-col px-4 py-6 sm:px-6 lg:flex-row lg:gap-8">
+  <div class="leisure-content flex w-full flex-col lg:flex-row lg:gap-8">
     <HubSidebar toc={toc} />
     <article class="min-w-0 flex-1">
       <Crumbs items={[{ label: 'Blog', href: `${HUB.origin}/blog/` }, { label: 'Leisure' }]} />

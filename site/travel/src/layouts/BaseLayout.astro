@@ -77,9 +77,9 @@ const guide = {
   {...guide}
 >
   <link slot="head" rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
-  <div class="flex w-full flex-col lg:flex-row lg:gap-8">
+  <div class="flex min-w-0 w-full flex-col lg:flex-row lg:gap-8">
     <TravelSidebar toc={toc} category={category} />
-    <article class="min-w-0 flex-1">
+    <article class="travel-content min-w-0 flex-1">
       {trail.length > 0 && <Breadcrumbs items={trail} />}
       <slot />
     </article>

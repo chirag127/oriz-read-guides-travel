@@ -32,4 +32,4 @@ Posts live at `content/<category>/<subcategory>/<slug>.mdx`. See `AGENTS.md` and
 
 ## License
 
-AGPL-3.0-or-later
+MIT
