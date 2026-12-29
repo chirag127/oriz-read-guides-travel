@@ -1,4 +1,4 @@
-import { Button } from '@chirag127/oriz-shell/ui/button';
+import { Button } from '@chirag127/oriz-ui/button';
 import { ArrowRight, Calculator } from 'lucide-react';
 import { orizUrl } from '../../lib/site.ts';
 

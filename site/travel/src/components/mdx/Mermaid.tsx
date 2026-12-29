@@ -1,4 +1,4 @@
-import { Card, CardContent } from '@chirag127/oriz-shell/ui/card';
+import { Card, CardContent } from '@chirag127/oriz-ui/card';
 
 /**
  * Mermaid diagram. This renders at build time: the diagram source is in the static HTML (for screen readers and
