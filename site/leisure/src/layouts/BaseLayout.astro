@@ -1,6 +1,6 @@
 ---
 import '~/styles/global.css';
-import GuideLayout from '@chirag127/oriz-shell/GuideLayout.astro';
+import GuideLayout from '@chirag127/oriz-astro/GuideLayout.astro';
 import { withBase } from '~/lib/format';
 import { CATEGORIES, HUB } from '~/lib/taxonomy';
 
@@ -39,7 +39,20 @@ const guide = {
   siteUrl={HUB.url}
   jsonLd={ld}
   noindex={noindex}
-  name="Oriz Leisure"
+  name="Oriz"
+  footer={{
+    home: { label: 'Oriz home', href: 'https://oriz.in/' },
+    name: "Oriz Leisure",
+    blurb: HUB.tagline,
+    legal: [
+      { label: 'Privacy policy', href: '/legal/privacy/' },
+      { label: 'Terms of use', href: '/legal/terms/' },
+      { label: 'Cookies', href: '/legal/cookies/' },
+    ],
+    license: 'MIT',
+    sourceHref: 'https://github.com/chirag127',
+    copyright: `© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under `,
+  }}
   homeHref={withBase('/')}
   badge="LEI"
   section="Leisure"
