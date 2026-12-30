@@ -23,6 +23,7 @@ const nav = [
 const cats = CATEGORIES.map((c) => ({ label: c.name, href: withBase(`/${c.slug}/`) }));
 const more = [
   { label: 'All Oriz blogs', href: `${HUB.origin}/blog/` },
+  { label: 'Third-party software notices', href: withBase('/THIRD_PARTY_NOTICES.txt') },
   { label: 'Source code (MIT)', href: HUB.repoUrl },
 ];
 const guide = {
@@ -57,11 +58,12 @@ const guide = {
   badge="LEI"
   section="Leisure"
   nav={nav}
+  search={{ bundlePath: withBase('/pagefind/') }}
   blurb={HUB.tagline}
   sectionTitle="Leisure"
   links={cats}
   more={more}
-  credit="Evergreen, non-sponsored guides."
+  credit="Evergreen, non-sponsored guides. Checklist progress is stored in this browser across visits. Uncheck items to reset them, or clear this site's browser data to remove it."
   {...guide}
 >
   <link slot="head" rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />

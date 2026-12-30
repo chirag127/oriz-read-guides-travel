@@ -31,6 +31,7 @@ const more = [
   { label: 'All blogs', href: 'https://oriz.in/blog/' },
   { label: 'Free tools', href: 'https://oriz.in/tools/' },
   { label: 'Glossary', href: withBase('/glossary/') },
+  { label: 'Third-party software notices', href: withBase('/THIRD_PARTY_NOTICES.txt') },
   { label: 'Source code (MIT)', href: 'https://github.com/chirag127/oriz-blog-travel' },
 ];
 const trail = crumbsToNav(crumbs);
@@ -81,12 +82,13 @@ const guide = {
   homeHref={withBase('/')}
   section="Travel"
   nav={nav}
+  search={{ bundlePath: withBase('/pagefind/') }}
   menu={topics}
   blurb={SITE.description}
   sectionTitle="Topics"
   links={topics}
   more={more}
-  credit="General information only; check official sources before you travel or buy."
+  credit="General information only; check official sources before you travel or buy. Checklist progress is stored in this browser across visits. Uncheck items to reset them, or clear this site's browser data to remove it."
   {...guide}
 >
   <link slot="head" rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
